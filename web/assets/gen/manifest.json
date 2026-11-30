@@ -1,0 +1,42 @@
+{
+  "chars": {
+    "doubao": {
+      "idle": "chars/doubao-idle.webp",
+      "run": "chars/doubao-run.webp",
+      "attack": "chars/doubao-attack.webp",
+      "avatar": "chars/doubao-avatar.png",
+      "w": 255,
+      "h": 800
+    },
+    "thanos": {
+      "idle": "chars/thanos-idle.webp",
+      "run": "chars/thanos-run.webp",
+      "attack": "chars/thanos-attack.webp",
+      "avatar": "chars/thanos-avatar.png",
+      "w": 454,
+      "h": 800
+    },
+    "raccoon": {
+      "idle": "chars/raccoon-idle.webp",
+      "run": "chars/raccoon-run.webp",
+      "attack": "chars/raccoon-attack.webp",
+      "avatar": "chars/raccoon-avatar.png",
+      "w": 686,
+      "h": 800
+    }
+  },
+  "bosses": {
+    "zaoba": {
+      "normal": "chars/zaoba.webp",
+      "phase2": "chars/zaoba-phase2.webp",
+      "w": 471,
+      "h": 640
+    }
+  },
+  "backgrounds": {
+    "yz-gate": "bg/yz-gate.webp",
+    "yz-square": "bg/yz-square.webp",
+    "yz-lotus": "bg/yz-lotus.webp",
+    "yz-canteen": "bg/yz-canteen.webp"
+  }
+}

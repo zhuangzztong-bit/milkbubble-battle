@@ -1,0 +1,452 @@
+[
+ {
+  "path": "assets\\backgrounds\\bridge.webp",
+  "dim": "1280x720",
+  "mode": "RGB",
+  "size": 103214
+ },
+ {
+  "path": "assets\\backgrounds\\cage-overlay.webp",
+  "dim": "1376x768",
+  "mode": "RGBA",
+  "size": 38994
+ },
+ {
+  "path": "assets\\backgrounds\\courtyard.webp",
+  "dim": "1376x768",
+  "mode": "RGB",
+  "size": 146778
+ },
+ {
+  "path": "assets\\backgrounds\\forest.webp",
+  "dim": "1280x720",
+  "mode": "RGB",
+  "size": 140164
+ },
+ {
+  "path": "assets\\backgrounds\\hall.webp",
+  "dim": "1376x768",
+  "mode": "RGB",
+  "size": 136470
+ },
+ {
+  "path": "assets\\backgrounds\\mountain.webp",
+  "dim": "1280x720",
+  "mode": "RGB",
+  "size": 125124
+ },
+ {
+  "path": "assets\\backgrounds\\throne.webp",
+  "dim": "1376x768",
+  "mode": "RGB",
+  "size": 151562
+ },
+ {
+  "path": "assets\\backgrounds\\village.webp",
+  "dim": "1280x720",
+  "mode": "RGB",
+  "size": 175960
+ },
+ {
+  "path": "assets\\channels\\leyuan233\\story-cover.webp",
+  "dim": "2275x1280",
+  "mode": "RGB",
+  "size": 292970
+ },
+ {
+  "path": "assets\\characters\\bell.webp",
+  "dim": "461x728",
+  "mode": "RGBA",
+  "size": 45050
+ },
+ {
+  "path": "assets\\characters\\bomber.webp",
+  "dim": "585x776",
+  "mode": "RGBA",
+  "size": 49670
+ },
+ {
+  "path": "assets\\characters\\boss-laugh.webp",
+  "dim": "677x746",
+  "mode": "RGBA",
+  "size": 61470
+ },
+ {
+  "path": "assets\\characters\\boss.webp",
+  "dim": "647x640",
+  "mode": "RGBA",
+  "size": 66922
+ },
+ {
+  "path": "assets\\characters\\captain.webp",
+  "dim": "666x640",
+  "mode": "RGBA",
+  "size": 55520
+ },
+ {
+  "path": "assets\\characters\\chaser.webp",
+  "dim": "692x776",
+  "mode": "RGBA",
+  "size": 52360
+ },
+ {
+  "path": "assets\\characters\\crate.webp",
+  "dim": "129x87",
+  "mode": "RGBA",
+  "size": 3058
+ },
+ {
+  "path": "assets\\characters\\dog.webp",
+  "dim": "696x428",
+  "mode": "RGBA",
+  "size": 44526
+ },
+ {
+  "path": "assets\\characters\\general.webp",
+  "dim": "648x640",
+  "mode": "RGBA",
+  "size": 61312
+ },
+ {
+  "path": "assets\\characters\\hammer.webp",
+  "dim": "696x692",
+  "mode": "RGBA",
+  "size": 64112
+ },
+ {
+  "path": "assets\\characters\\hero-guard-hit.webp",
+  "dim": "192x208",
+  "mode": "RGBA",
+  "size": 21626
+ },
+ {
+  "path": "assets\\characters\\hero-guard-hold.webp",
+  "dim": "192x208",
+  "mode": "RGBA",
+  "size": 19538
+ },
+ {
+  "path": "assets\\characters\\hero-guard-start.webp",
+  "dim": "192x208",
+  "mode": "RGBA",
+  "size": 21116
+ },
+ {
+  "path": "assets\\characters\\hero-guard.webp",
+  "dim": "576x208",
+  "mode": "RGBA",
+  "size": 59254
+ },
+ {
+  "path": "assets\\characters\\hero-idle.webp",
+  "dim": "1152x208",
+  "mode": "RGBA",
+  "size": 32422
+ },
+ {
+  "path": "assets\\characters\\hero-laugh.webp",
+  "dim": "1536x208",
+  "mode": "RGBA",
+  "size": 48284
+ },
+ {
+  "path": "assets\\characters\\hero-poster.webp",
+  "dim": "524x776",
+  "mode": "RGBA",
+  "size": 64834
+ },
+ {
+  "path": "assets\\characters\\hero-run.webp",
+  "dim": "1536x208",
+  "mode": "RGBA",
+  "size": 50326
+ },
+ {
+  "path": "assets\\characters\\hero.webp",
+  "dim": "106x206",
+  "mode": "RGBA",
+  "size": 6650
+ },
+ {
+  "path": "assets\\characters\\jester.webp",
+  "dim": "523x728",
+  "mode": "RGBA",
+  "size": 63286
+ },
+ {
+  "path": "assets\\characters\\marshal.webp",
+  "dim": "578x640",
+  "mode": "RGBA",
+  "size": 65748
+ },
+ {
+  "path": "assets\\characters\\mimic.webp",
+  "dim": "696x626",
+  "mode": "RGBA",
+  "size": 61180
+ },
+ {
+  "path": "assets\\characters\\naidan-call.webp",
+  "dim": "512x512",
+  "mode": "RGBA",
+  "size": 22112
+ },
+ {
+  "path": "assets\\characters\\naidan-idle.webp",
+  "dim": "512x512",
+  "mode": "RGBA",
+  "size": 20662
+ },
+ {
+  "path": "assets\\characters\\naidan-laugh.webp",
+  "dim": "512x512",
+  "mode": "RGBA",
+  "size": 22818
+ },
+ {
+  "path": "assets\\characters\\penguin-rage.webp",
+  "dim": "696x681",
+  "mode": "RGBA",
+  "size": 34310
+ },
+ {
+  "path": "assets\\characters\\penguin.webp",
+  "dim": "335x728",
+  "mode": "RGBA",
+  "size": 54214
+ },
+ {
+  "path": "assets\\characters\\princess-laugh.webp",
+  "dim": "333x776",
+  "mode": "RGBA",
+  "size": 32568
+ },
+ {
+  "path": "assets\\characters\\princess.webp",
+  "dim": "333x776",
+  "mode": "RGBA",
+  "size": 31292
+ },
+ {
+  "path": "assets\\characters\\scribe.webp",
+  "dim": "425x728",
+  "mode": "RGBA",
+  "size": 45784
+ },
+ {
+  "path": "assets\\characters\\shield.webp",
+  "dim": "696x728",
+  "mode": "RGBA",
+  "size": 60112
+ },
+ {
+  "path": "assets\\characters\\shooter.webp",
+  "dim": "532x776",
+  "mode": "RGBA",
+  "size": 46334
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\boss-attack-outline.webp",
+  "dim": "665x640",
+  "mode": "RGBA",
+  "size": 31760
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\boss-attack.webp",
+  "dim": "665x640",
+  "mode": "RGBA",
+  "size": 78976
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\boss-phase2-outline.webp",
+  "dim": "625x640",
+  "mode": "RGBA",
+  "size": 30762
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\boss-phase2.webp",
+  "dim": "625x640",
+  "mode": "RGBA",
+  "size": 75526
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\captain-attack-outline.webp",
+  "dim": "663x640",
+  "mode": "RGBA",
+  "size": 22498
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\captain-attack.webp",
+  "dim": "663x640",
+  "mode": "RGBA",
+  "size": 51498
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\captain-phase2-outline.webp",
+  "dim": "703x640",
+  "mode": "RGBA",
+  "size": 24960
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\captain-phase2.webp",
+  "dim": "703x640",
+  "mode": "RGBA",
+  "size": 59452
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\general-attack-outline.webp",
+  "dim": "496x640",
+  "mode": "RGBA",
+  "size": 25574
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\general-attack.webp",
+  "dim": "496x640",
+  "mode": "RGBA",
+  "size": 54190
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\general-phase2-outline.webp",
+  "dim": "648x640",
+  "mode": "RGBA",
+  "size": 26622
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\general-phase2.webp",
+  "dim": "648x640",
+  "mode": "RGBA",
+  "size": 66294
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\marshal-attack-outline.webp",
+  "dim": "655x640",
+  "mode": "RGBA",
+  "size": 28250
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\marshal-attack.webp",
+  "dim": "655x640",
+  "mode": "RGBA",
+  "size": 69784
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\marshal-phase2-outline.webp",
+  "dim": "630x640",
+  "mode": "RGBA",
+  "size": 34222
+ },
+ {
+  "path": "assets\\characters\\boss-variants\\marshal-phase2.webp",
+  "dim": "630x640",
+  "mode": "RGBA",
+  "size": 79990
+ },
+ {
+  "path": "assets\\characters\\outlines\\bell.webp",
+  "dim": "461x728",
+  "mode": "RGBA",
+  "size": 22120
+ },
+ {
+  "path": "assets\\characters\\outlines\\bomber.webp",
+  "dim": "585x776",
+  "mode": "RGBA",
+  "size": 20456
+ },
+ {
+  "path": "assets\\characters\\outlines\\boss-laugh.webp",
+  "dim": "677x746",
+  "mode": "RGBA",
+  "size": 19568
+ },
+ {
+  "path": "assets\\characters\\outlines\\boss.webp",
+  "dim": "647x640",
+  "mode": "RGBA",
+  "size": 30674
+ },
+ {
+  "path": "assets\\characters\\outlines\\captain.webp",
+  "dim": "666x640",
+  "mode": "RGBA",
+  "size": 23020
+ },
+ {
+  "path": "assets\\characters\\outlines\\chaser.webp",
+  "dim": "692x776",
+  "mode": "RGBA",
+  "size": 22114
+ },
+ {
+  "path": "assets\\characters\\outlines\\dog.webp",
+  "dim": "696x428",
+  "mode": "RGBA",
+  "size": 20854
+ },
+ {
+  "path": "assets\\characters\\outlines\\general.webp",
+  "dim": "648x640",
+  "mode": "RGBA",
+  "size": 24598
+ },
+ {
+  "path": "assets\\characters\\outlines\\hammer.webp",
+  "dim": "696x692",
+  "mode": "RGBA",
+  "size": 26686
+ },
+ {
+  "path": "assets\\characters\\outlines\\jester.webp",
+  "dim": "523x728",
+  "mode": "RGBA",
+  "size": 30018
+ },
+ {
+  "path": "assets\\characters\\outlines\\marshal.webp",
+  "dim": "578x640",
+  "mode": "RGBA",
+  "size": 28592
+ },
+ {
+  "path": "assets\\characters\\outlines\\mimic.webp",
+  "dim": "696x626",
+  "mode": "RGBA",
+  "size": 20124
+ },
+ {
+  "path": "assets\\characters\\outlines\\penguin-rage.webp",
+  "dim": "696x681",
+  "mode": "RGBA",
+  "size": 17428
+ },
+ {
+  "path": "assets\\characters\\outlines\\penguin.webp",
+  "dim": "335x728",
+  "mode": "RGBA",
+  "size": 20604
+ },
+ {
+  "path": "assets\\characters\\outlines\\scribe.webp",
+  "dim": "425x728",
+  "mode": "RGBA",
+  "size": 19986
+ },
+ {
+  "path": "assets\\characters\\outlines\\shield.webp",
+  "dim": "696x728",
+  "mode": "RGBA",
+  "size": 20528
+ },
+ {
+  "path": "assets\\characters\\outlines\\shooter.webp",
+  "dim": "532x776",
+  "mode": "RGBA",
+  "size": 20652
+ },
+ {
+  "path": "assets\\items\\peach-can.svg",
+  "dim": "?",
+  "mode": "cannot identify image file 'D:",
+  "size": 1325
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "milkbubble",
+  "title": "奶娃大作战",
+  "tagline": "两台手机，一决高下",
+  "desc": "2.5D 横版动作对决。奶娃、豆包、灭霸、小浣熊四选一，房主跑物理、客机报输入，奶泡弹幕与技能满天飞。",
+  "players": { "min": 2, "max": 2 },
+  "playersText": "2 人对战",
+  "tags": ["动作", "2.5D", "实时联机"],
+  "emoji": "🥛",
+  "accent": "#ffd84d",
+  "entry": "server.js",
+  "port": 8794,
+  "order": 2
+}

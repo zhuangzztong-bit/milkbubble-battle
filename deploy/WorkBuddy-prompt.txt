@@ -1,0 +1,60 @@
+帮我部署一个现成的 Node.js 双人联机 2.5D 动作游戏（《奶娃大作战》）到当前沙箱，并发布成公网 HTTPS 网站。
+
+我会上传压缩包 milkbubble-v2-deploy.zip，解压后是：
+- server.js        联机服务器（静态站点 + /health + 自实现的 WebSocket，零 npm 依赖，Node >= 18）
+- web/             网页静态资源（由同一个 server.js 托管，含 index.html / js / vendor / assets）
+- game.json        游戏厅清单（可选，本地部署用不到，不要改）
+- start-sandbox.sh 启动脚本（默认 PORT=3000 HOST=0.0.0.0）
+- check.sh         自检脚本（health / 静态文件 / 联机协议）
+- check-ws.js      纯 Node WebSocket 联机测试（会自己起一个临时端口，不会和 3000 冲突）
+- README-NET.md    说明文档
+
+请严格按下面做：
+
+1. 解压：
+   mkdir -p /workspace && cd /workspace
+   unzip -o milkbubble-v2.zip -d /workspace/milkbubble-v2
+   （如果压缩包内含一层目录，就以实际解压出的含 server.js 的目录为准。）
+
+2. 检查 Node 版本（需要 >= 18）：
+   node -v
+   如果没有 node 或版本过低，自行安装（例如 apt-get update && apt-get install -y curl 后下载官方 Node 18/20 二进制包，或 apt-get install -y nodejs）。
+   注意：本项目零 npm 依赖，不需要、也不要执行 npm install。
+
+3. 启动（后台常驻，端口用 3000；如果平台要求的映射端口不是 3000，就把 PORT 改成平台要求的端口）：
+   cd /workspace/milkbubble-v2
+   chmod +x start-sandbox.sh check.sh
+   nohup ./start-sandbox.sh > /workspace/app.log 2>&1 &
+   （等价命令：PORT=3000 HOST=0.0.0.0 nohup node server.js > /workspace/app.log 2>&1 &）
+
+4. 自检（必须全部通过）：
+   a) curl -s http://127.0.0.1:3000/health
+      期望：{"ok":true,"rooms":0,"players":0,"uptime":...}
+   b) curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/
+      期望：200
+   c) bash /workspace/milkbubble-v2/check.sh
+      期望：最后一行“全部通过 ✅”（它检测到 3000 已有服务会直接复用，不会重复起进程）。
+      如果 check.sh 失败，把输出和 /workspace/app.log 一起发给我。
+
+5. 确认公网可访问：
+   在沙箱里把 3000 端口发布成公网 HTTPS（沙箱自带的端口映射 / 公共访问功能），
+   得到形如 https://<沙箱id>.app.workbuddy.host 的地址。
+   不要另起任何反向代理服务，server.js 自己同时提供网页和 WebSocket（同源）。
+   公网验证：
+   - curl -s https://<公网域名>/health 应返回 {"ok":true,...}
+   - 浏览器打开 https://<公网域名>/ 能进入游戏；页面里的 WebSocket 会自动用 wss://<公网域名>/ws
+   - 用手机再开一个窗口/浏览器（同一个房间号）能进同一个房间，说明联机通了
+
+6. 保活：
+   沙箱可能会回收空闲进程。请保证 server.js 常驻：若进程退出就自动重启（写一个简单的看门狗循环或平台进程管理），
+   日志保持在 /workspace/app.log。**只能单实例**：房间数据在进程内存里，多开会各玩各的。
+
+7. 不要修改游戏代码和协议；除了按平台要求调整 PORT / 启动方式，不要改动其他文件。
+   如果公网 HTTPS 页面需要额外域名配置，按沙箱平台默认方式处理即可（WebSocket 会自动用 wss）。
+
+8. 全部完成后请回复我：
+   - 公网访问地址（https://...）
+   - /health 的实际返回
+   - check.sh 的结果摘要
+   - 进程 PID、日志路径、如何停止和重启这个服务
+

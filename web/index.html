@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#141021" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="screen-orientation" content="landscape" />
+<meta name="x5-orientation" content="landscape" />
+<title>奶娃大作战 · Milk Bubble Battle</title>
+<link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+<div id="rotate-hint"><div class="rotate-icon">📱</div><p>请横屏游玩</p></div>
+<div id="viewport">
+  <div id="stage">
+    <div id="canvas-host"></div>
+
+    <!-- ================= HUD ================= -->
+    <div id="hud" class="layer hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="avatar-wrap"><img id="hud-avatar" alt="" /><span id="hud-char-icon">🐸</span></div>
+          <div class="hp-block">
+            <div class="hp-name"><b id="hud-name">奶娃</b><span id="hud-title">均衡勇者</span></div>
+            <div class="hp-bar"><i id="hud-hp-fill"></i><span id="hud-hp-text">130 / 130</span></div>
+            <div class="hp-sub"><span class="coin">🪙 <b id="hud-coins">0</b></span><span id="hud-buff" class="buff hidden">强化</span></div>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="chapter-badge"><span id="hud-chapter-sub">CHAPTER 01</span><b id="hud-chapter-name">奶泡草原</b></div>
+          <div id="boss-panel" class="boss-panel hidden">
+            <div class="boss-name"><span id="boss-name">凑企鹅</span><small id="boss-phase"></small></div>
+            <div class="boss-track"><i id="boss-fill"></i></div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <span class="run-clock" id="hud-clock">00:00</span>
+          <button class="icon-btn" id="btn-sound" aria-label="声音">🔊</button>
+          <button class="icon-btn" id="btn-pause" aria-label="暂停">⏸</button>
+        </div>
+      </div>
+      <div id="combo" class="combo hidden"><b id="combo-num">0</b><span>连击</span></div>
+      <div id="hint" class="hint hidden"><p id="hint-text"></p></div>
+
+      <!-- 手机触屏 -->
+      <div id="touch-controls" class="hidden">
+        <div id="joystick-zone">
+          <div id="joystick-base">
+            <div id="joystick-ticks"></div>
+            <div id="joystick-knob"></div>
+          </div>
+        </div>
+        <div class="touch-buttons">
+          <button class="tbtn atk" data-btn="atk" aria-label="普攻"><i class="cd-mask"></i><i class="tbtn-icon"></i><span class="tbtn-lbl">奶球</span><span class="cd-num"></span></button>
+          <button class="tbtn s2" data-btn="s2" aria-label="技能2"><i class="cd-mask"></i><i class="tbtn-icon"></i><span class="tbtn-lbl">护盾</span><span class="cd-num"></span></button>
+          <button class="tbtn s1" data-btn="s1" aria-label="技能1"><i class="cd-mask"></i><i class="tbtn-icon"></i><span class="tbtn-lbl">冲撞</span><span class="cd-num"></span></button>
+          <button class="tbtn jump" data-btn="jump" aria-label="跳跃"><i class="tbtn-icon"></i><span class="tbtn-lbl">跳</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 加载 ================= -->
+    <section id="screen-loading" class="screen active">
+      <div class="loading-inner">
+        <p class="eyebrow">七章冒险 · 从这里出发</p>
+        <h1 class="logo-title">奶娃大作战</h1>
+        <p class="loading-note" id="loading-note">正在准备冒险…</p>
+        <div class="progress"><i id="loading-fill"></i></div>
+        <p class="loading-count" id="loading-count">0%</p>
+      </div>
+    </section>
+
+    <!-- ================= 标题 ================= -->
+    <section id="screen-title" class="screen">
+      <div class="title-bg"></div>
+      <div class="title-mask"></div>
+      <div class="title-content">
+        <p class="eyebrow">MILK BUBBLE BATTLE</p>
+        <h1 class="logo-title">奶娃大作战</h1>
+        <p class="subtitle">四个勇者，从早八魔王手中救出豆公主</p>
+        <div class="title-actions">
+          <button class="btn primary" id="btn-continue">继续冒险</button>
+          <button class="btn primary" id="btn-start">开始冒险</button>
+          <button class="btn" id="btn-duel">双人对决</button>
+          <button class="btn ghost" id="btn-settings">设置</button>
+        </div>
+        <p class="title-foot">横屏游玩 · 手机触屏 / 电脑键鼠 · 进度保存在本机</p>
+      </div>
+    </section>
+
+    <!-- ================= 选角色 ================= -->
+    <section id="screen-chars" class="screen">
+      <div class="screen-head">
+        <button class="icon-btn back" data-back="title">←</button>
+        <div><p class="eyebrow">HEROES</p><h2>挑一位，出发</h2></div>
+      </div>
+      <div class="char-grid" id="char-grid"></div>
+      <div class="screen-foot">
+        <span></span>
+        <button class="btn primary" id="btn-char-confirm">出发！</button>
+      </div>
+    </section>
+
+    <!-- ================= 选关 ================= -->
+    <section id="screen-levels" class="screen">
+      <div class="screen-head">
+        <button class="icon-btn back" data-back="chars">←</button>
+        <div><p class="eyebrow">七章冒险</p><h2>选择关卡</h2></div>
+      </div>
+      <div class="level-grid" id="level-grid"></div>
+      <div class="screen-foot"><p class="hint-line" id="level-foot">通关解锁下一关 · 进度自动保存</p></div>
+    </section>
+
+    <!-- ================= 商店 ================= -->
+    <div id="screen-shop" class="modal-screen">
+      <div class="modal shop-modal">
+        <button class="icon-btn modal-close" id="btn-shop-close" aria-label="关闭">✕</button>
+        <p class="eyebrow" id="shop-eyebrow">补给站</p>
+        <h2 id="shop-title">有点上头了，选一招</h2>
+        <p class="modal-sub" id="shop-sub">花掉手里的补给币，变强再上路 <span class="coin">🪙 <b id="shop-coins">0</b></span></p>
+        <div class="shop-list" id="shop-list"></div>
+        <div class="modal-actions">
+          <button class="btn" id="btn-shop-skip">不买了，继续</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 暂停 ================= -->
+    <div id="screen-pause" class="modal-screen">
+      <div class="modal">
+        <p class="eyebrow">勇者休息中</p>
+        <h2>歇会儿，再冲。</h2>
+        <p class="modal-sub">战斗和计时已经暂停，进度保存在本机。</p>
+        <div class="modal-actions col">
+          <button class="btn primary" id="btn-resume">继续冒险</button>
+          <button class="btn" id="btn-restart-room">重开本关</button>
+          <button class="btn ghost" id="btn-to-title">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 设置 ================= -->
+    <div id="screen-settings" class="modal-screen">
+      <div class="modal">
+        <p class="eyebrow">按你喜欢的来</p>
+        <h2>声音与画面</h2>
+        <label class="setting-row"><span><b>全部静音</b><small>关闭音乐与音效</small></span><input type="checkbox" id="set-mute" /><i class="switch"></i></label>
+        <label class="setting-row"><span><b>背景音乐</b><small>循环播放</small></span><input type="checkbox" id="set-music" /><i class="switch"></i></label>
+        <label class="setting-row"><span><b>音效</b><small>打击、技能与笑声</small></span><input type="checkbox" id="set-sfx" /><i class="switch"></i></label>
+        <label class="setting-row"><span><b>镜头震动</b><small>冲撞与大招更有分量</small></span><input type="checkbox" id="set-shake" /><i class="switch"></i></label>
+        <div class="modal-actions">
+          <button class="btn" id="btn-settings-close">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 死亡 ================= -->
+    <div id="screen-death" class="modal-screen">
+      <div class="modal">
+        <p class="eyebrow">只是肚子着地了</p>
+        <h2>豆公主，我再试一次！</h2>
+        <p class="modal-sub">从本关入口重试，保留已经获得的强化。</p>
+        <div class="modal-actions col">
+          <button class="btn primary" id="btn-retry">再闯一次</button>
+          <button class="btn ghost" id="btn-death-title">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 结算 ================= -->
+    <div id="screen-result" class="modal-screen">
+      <div class="modal result-modal">
+        <p class="eyebrow">营救成功</p>
+        <h2 id="result-title">奶泡草原 · 通关！</h2>
+        <div class="result-stats">
+          <div><small>营救用时</small><b id="res-time">00:00.00</b></div>
+          <div><small>击败敌人</small><b id="res-kills">0</b></div>
+          <div><small>最高连击</small><b id="res-combo">0</b></div>
+          <div><small>补给币</small><b id="res-coins">0</b></div>
+        </div>
+        <div class="modal-actions col">
+          <button class="btn primary" id="btn-next-level">下一关</button>
+          <button class="btn" id="btn-replay">再玩一次</button>
+          <button class="btn ghost" id="btn-result-title">返回标题</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 双人设置 ================= -->
+    <div id="screen-duel" class="modal-screen">
+      <div class="modal duel-modal">
+        <p class="eyebrow">决斗场</p>
+        <h2>1v1 · 双方 100 血</h2>
+        <div class="duel-tabs">
+          <button class="tab active" data-mode="online">联机对战</button>
+          <button class="tab" data-mode="local">本机双人</button>
+        </div>
+        <div id="duel-online" class="duel-pane">
+          <div class="duel-row"><label>昵称</label><input id="duel-name" maxlength="8" placeholder="勇者" /></div>
+          <div class="duel-row"><label>房间号</label><input id="duel-room" maxlength="4" inputmode="numeric" placeholder="1234" /></div>
+          <div class="duel-actions">
+            <button class="btn primary" id="btn-create-room">创建房间</button>
+            <button class="btn" id="btn-join-room">加入房间</button>
+          </div>
+          <p class="hint-line" id="duel-status">创建房间后把 4 位房号发给同学</p>
+          <div id="duel-room-info" class="room-info hidden">
+            <span>房号</span><b id="room-code">----</b>
+            <span id="room-role">房主</span>
+          </div>
+        </div>
+        <div id="duel-local" class="duel-pane hidden">
+          <p class="hint-line">P1：WASD 移动 / 空格跳 / J 普攻 / K 技能1 / L 技能2</p>
+          <p class="hint-line">P2：方向键移动 / 回车跳 / , 普攻 / . 技能1 / / 技能2</p>
+          <div class="duel-actions"><button class="btn primary" id="btn-local-duel">开始对决</button></div>
+        </div>
+        <div class="duel-char-pick">
+          <p class="hint-line">选择角色（联机时各自选自己的）</p>
+          <div class="mini-chars" id="duel-chars"></div>
+        </div>
+        <div class="modal-actions"><button class="btn ghost" id="btn-duel-back">返回标题</button></div>
+      </div>
+    </div>
+
+    <!-- 横屏/全屏按钮 -->
+    <button id="btn-fullscreen" class="floating-fs" title="全屏">⛶</button>
+  </div>
+</div>
+
+<script src="vendor/phaser.min.js"></script>
+<script>
+window.__errs = [];
+addEventListener('error', function (e) {
+  window.__errs.push((e.message || '') + ' @' + (e.filename || '') + ':' + (e.lineno || ''));
+}, true);
+addEventListener('unhandledrejection', function (e) {
+  window.__errs.push('promise: ' + ((e.reason && e.reason.message) || e.reason));
+});
+</script>
+<script type="module" src="js/main.js?v=12"></script>
+<script src="js/net.js?v=12"></script>
+</body>
+</html>

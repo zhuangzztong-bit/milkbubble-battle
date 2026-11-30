@@ -1,0 +1,7 @@
+*.zip
+__pycache__/
+node_modules/
+*.log
+
+tools/art_raw/
+tools/art_test/
